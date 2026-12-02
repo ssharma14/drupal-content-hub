@@ -13,43 +13,32 @@ use Drupal\search_api\Query\QueryInterface;
 /**
  * Implements hook_search_api_query_alter().
  *
- * Modifies the Content Hub index query to:
- * - Boost "Article" content type results to appear first.
- * - Prioritize featured content when the field is available.
+ * Final sort order on the Content Hub index:
+ * 1. Featured content first (only if field_featured is indexed).
+ * 2. Relevance, but only when the user entered search keywords, so the
+ *    fulltext field boosts configured on the index still take effect.
+ * 3. Content type ('article' sorts before 'events' and 'resource').
+ * 4. Any sorts the view already set (e.g. created DESC).
  */
 function content_hub_enhancements_search_api_query_alter(QueryInterface $query) {
   $index = $query->getIndex();
-
   if ($index->id() !== 'content_hub_index') {
     return;
   }
 
-  // Boost articles to appear first by sorting on content type.
-  // 'article' sorts before 'events' and 'resource' alphabetically.
-  $sorts = &$query->getSorts();
-
-  // Prepend type sort before the existing created sort so articles come first,
-  // then within each type results are ordered by newest first.
-  $new_sorts = [];
-  $new_sorts['type'] = 'ASC';
-  foreach ($sorts as $field => $order) {
-    if ($field !== 'type') {
-      $new_sorts[$field] = $order;
-    }
-  }
-  $sorts = $new_sorts;
-
-  // If a "featured" boolean field exists on the index, boost those results
-  // to the very top by adding it as the primary sort.
   $index_fields = $index->getFields();
+  $priority = [];
   if (isset($index_fields['field_featured'])) {
-    $featured_sorts = [];
-    $featured_sorts['field_featured'] = 'DESC';
-    foreach ($sorts as $field => $order) {
-      if ($field !== 'field_featured') {
-        $featured_sorts[$field] = $order;
-      }
-    }
-    $sorts = $featured_sorts;
+    $priority['field_featured'] = QueryInterface::SORT_DESC;
   }
+  if (!empty($query->getKeys())) {
+    $priority['search_api_relevance'] = QueryInterface::SORT_DESC;
+  }
+  if (isset($index_fields['type'])) {
+    $priority['type'] = QueryInterface::SORT_ASC;
+  }
+
+  $sorts = &$query->getSorts();
+  // The union keeps $priority first and drops duplicates from $sorts.
+  $sorts = $priority + $sorts;
 }
