@@ -39,3 +39,10 @@ Thumbs.db
 # Misc
 /drush/sites/
 /private/
+
+# Local dumps / archives / server-only settings (never commit)
+*.sql
+*.sql.gz
+*.tar.gz
+*.zip
+/web/sites/*/settings.cpanel.php

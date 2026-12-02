@@ -1,0 +1,27 @@
+uuid: 31bb5a4e-7fe3-4801-b202-0aab1026c80f
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.content_type
+  module:
+    - facets
+    - system
+  theme:
+    - olivero
+id: facet_content_type
+theme: olivero
+region: sidebar
+weight: 1
+provider: null
+plugin: 'facet_block:content_type'
+settings:
+  id: 'facet_block:content_type'
+  label: 'Content Type'
+  label_display: visible
+  provider: facets
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /content-hub

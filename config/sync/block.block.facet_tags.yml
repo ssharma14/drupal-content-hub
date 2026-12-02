@@ -1,0 +1,27 @@
+uuid: f47aaa8c-2848-4ef9-86ce-19bba0e45820
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.tags
+  module:
+    - facets
+    - system
+  theme:
+    - olivero
+id: facet_tags
+theme: olivero
+region: sidebar
+weight: 2
+provider: null
+plugin: 'facet_block:tags'
+settings:
+  id: 'facet_block:tags'
+  label: Tags
+  label_display: visible
+  provider: facets
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /content-hub

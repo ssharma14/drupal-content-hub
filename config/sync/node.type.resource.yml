@@ -1,0 +1,11 @@
+uuid: 2ff8990d-c702-411f-83a8-e0bd8e712463
+langcode: en
+status: true
+dependencies: {  }
+name: Resource
+type: resource
+description: 'Resources such as PDFs, videos, and links.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

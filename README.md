@@ -11,7 +11,7 @@ A Drupal CMS project featuring structured content types, taxonomy-based organiza
 
 ## Tech Stack
 
-Drupal 10 | PHP | MySQL | Search API | Facets | Twig | JavaScript
+Drupal 11 | PHP | MySQL | Search API | Facets | Twig | JavaScript
 
 ## Features
 
@@ -46,16 +46,30 @@ git clone https://github.com/ssharma14/drupal-content-hub.git
 cd drupal-content-hub
 ddev start
 ddev composer install
-ddev drush site:install standard -y
-ddev drush en content_hub_enhancements content_hub_styling search_api facets -y
+ddev drush site:install --existing-config -y
+ddev drush search-api:index
 ddev drush cr
 ```
+
+`--existing-config` installs the site from `config/sync/`, which holds the content types, taxonomy, the Content Hub view, the Search API index and the facets. Content itself is not in the repository, so add some articles, events and resources (or import a database dump) before searching.
+
+### Configuration workflow
+
+Site configuration is stored in `config/sync/` (outside the web root) and tracked in git.
+
+```bash
+ddev drush config:export -y   # after changing config in the admin UI
+ddev drush config:import -y   # after pulling config changes
+```
+
+Environment-specific values (database credentials, site email, page cache max-age) are set in an untracked `web/sites/default/settings.cpanel.php` on the production server and are not part of the exported configuration.
 
 Visit `https://drupal-content-hub.ddev.site` to view the site.
 
 ## Project Structure
 
 ```
+config/sync/                     # Exported site configuration
 web/modules/custom/
 ├── content_hub_enhancements/    # Search query alteration module
 │   ├── content_hub_enhancements.info.yml

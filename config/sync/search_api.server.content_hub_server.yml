@@ -1,0 +1,15 @@
+uuid: 9e87548f-800c-4654-9d80-f0e517f248f6
+langcode: en
+status: true
+dependencies:
+  module:
+    - search_api_db
+id: content_hub_server
+name: 'Content Hub Server'
+description: ''
+backend: search_api_db
+backend_config:
+  database: 'default:default'
+  min_chars: 1
+  matching: words
+  phrase: bigram

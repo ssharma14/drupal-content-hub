@@ -1,0 +1,15 @@
+_core:
+  default_config_hash: ijfbzDTN4CbE7Sr-6ubWzy_t1vH4OtU1doNCLssVz-4
+langcode: en
+uuid: 0545f8c6-f613-48c7-9bb7-011b18562c87
+name: 'Content Hub'
+mail: admin@example.com
+slogan: 'Drupal CMS with Advanced Search'
+page:
+  403: ''
+  404: ''
+  front: /content-hub
+admin_compact_mode: false
+weight_select_max: 100
+default_langcode: en
+mail_notification: null
